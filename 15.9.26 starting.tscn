@@ -98,7 +98,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="UI/HUD" unique_id=1548359927]
+[node name="Crosshair" type="Label" parent="UI/HUD" unique_id=1548359927]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

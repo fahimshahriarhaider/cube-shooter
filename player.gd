@@ -12,6 +12,7 @@ func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	add_to_group("player")
 	$Camera3D/RayCast3D.add_exception(self)
+	
 	var high_score = 0
 	if FileAccess.file_exists("user://highscore.save"):
 		var f = FileAccess.open("user://highscore.save", FileAccess.READ)
@@ -52,18 +53,42 @@ func _physics_process(delta):
 	move_and_slide()
 
 func shoot():
+	# 1. Turn on Muzzle Flash
+	var flash = get_node_or_null("Camera3D/Gun/MuzzleFlash")
+	if flash:
+		flash.visible = true
+
+	# 2. Find the Crosshair
+	var crosshair = get_tree().current_scene.find_child("Crosshair", true, false)
+
+	# 3. Detect Hits
 	$Camera3D/RayCast3D.force_raycast_update()
 	if $Camera3D/RayCast3D.is_colliding():
 		var target = $Camera3D/RayCast3D.get_collider()
-		print("Hit: ", target.name)
+		
 		if target.is_in_group("enemies"):
 			target.die()
 			score += 1
+			
 			var label = get_tree().current_scene.find_child("ScoreLabel", true, false)
 			if label:
 				label.text = "Score: " + str(score)
+				
+			if crosshair:
+				crosshair.modulate = Color(1, 0, 0)
+		else:
+			if crosshair:
+				crosshair.modulate = Color(0.7, 0.7, 0.7)
 	else:
-		print("Missed!")
+		if crosshair:
+			crosshair.modulate = Color(1, 1, 1)
+
+	# 4. Turn OFF the flash and reset crosshair after 0.05 seconds
+	await get_tree().create_timer(0.05).timeout
+	if flash:
+		flash.visible = false
+	if crosshair:
+		crosshair.modulate = Color(1, 1, 1)
 
 func take_damage():
 	health -= 1
