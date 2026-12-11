@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://1wj7g046mjfy"]
 
 [ext_resource type="Script" uid="uid://dawuxb6a5haj" path="res://menu.gd" id="1_lti8b"]
+[ext_resource type="AudioStream" uid="uid://c4yf1m81bt12s" path="res://Audio/menu click.mp3" id="2_ouk20"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_lsik4"]
 font_size = 80
@@ -70,3 +71,6 @@ custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
 text = "EXIT"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1916112002]
+stream = ExtResource("2_ouk20")

@@ -19,7 +19,11 @@ func load_high_score():
 	label.text = "High Score: " + str(value)
 
 func _on_play_pressed():
+	$ClickSound.play()
+	await get_tree().create_timer(0.2).timeout
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 func _on_exit_pressed():
+	$ClickSound.play()
+	await get_tree().create_timer(0.2).timeout
 	get_tree().quit()

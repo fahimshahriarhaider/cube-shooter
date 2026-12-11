@@ -1,0 +1,327 @@
+[gd_scene format=3 uid="uid://bp55y5kivq2vp"]
+
+[ext_resource type="Script" uid="uid://cr2jqe7p6t8lt" path="res://player.gd" id="1_5ee8h"]
+[ext_resource type="PackedScene" uid="uid://6h4mc06c3brd" path="res://enemy.tscn" id="2_6si1c"]
+[ext_resource type="Script" uid="uid://bo76bdlox5058" path="res://restart_button.gd" id="2_s0xq3"]
+[ext_resource type="AudioStream" uid="uid://dkd2dpcx32nnh" path="res://Audio/gun shot sound.mp3" id="2_ti2br"]
+[ext_resource type="PackedScene" uid="uid://btq63ljndf2eh" path="res://gun/heavy_pistol_animated lighter.glb" id="2_veai7"]
+[ext_resource type="AudioStream" uid="uid://dg240ioqs2ptw" path="res://Audio/pain sound.mp3" id="3_hmypo"]
+[ext_resource type="Script" uid="uid://cr65oq5ewx5tm" path="res://spawner.gd" id="3_imo3k"]
+[ext_resource type="Script" uid="uid://cr28b33585ecv" path="res://main_menu_button.gd" id="3_iv1lh"]
+[ext_resource type="AudioStream" uid="uid://cgjomb0qg5eep" path="res://Audio/game over.mp3" id="4_v12du"]
+[ext_resource type="Texture2D" uid="uid://d2swplfftyqvv" path="res://Audio/heavy_pistol_animated_0.png" id="6_6besr"]
+[ext_resource type="Texture2D" uid="uid://c0kbg6yht7kgq" path="res://Audio/heavy_pistol_animated_2.png" id="6_edygr"]
+[ext_resource type="AudioStream" uid="uid://c4yf1m81bt12s" path="res://Audio/menu click.mp3" id="6_w5smw"]
+[ext_resource type="AudioStream" uid="uid://bk7l7e1lsrnh7" path="res://Audio/bgm.mp3" id="8_hmypo"]
+[ext_resource type="Texture2D" uid="uid://de36360c8jj68" path="res://gun/heavy_pistol_animated lighter_0.png" id="14_edygr"]
+[ext_resource type="Texture2D" uid="uid://dlbh62ph1l3b7" path="res://Audio/heavy_pistol_animated_1.png" id="14_ka57k"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_atgqu"]
+
+[sub_resource type="Environment" id="Environment_ikxty"]
+ambient_light_energy = 1.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_imo3k"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x6vnb"]
+albedo_texture = ExtResource("6_edygr")
+
+[sub_resource type="LabelSettings" id="LabelSettings_atgqu"]
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_muxy1"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_25vex"]
+font_size = 30
+font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_q7xgb"]
+font_size = 60
+font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lsik4"]
+font_size = 24
+font_color = Color(1, 0.8666667, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lsik4"]
+albedo_color = Color(1.290827, 1.1377472, 1.1454011, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lsik4"]
+size = Vector3(51, 10, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_edygr"]
+albedo_texture = ExtResource("6_6besr")
+
+[sub_resource type="BoxMesh" id="BoxMesh_q7xgb"]
+material = SubResource("StandardMaterial3D_edygr")
+size = Vector3(51, 10, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_atgqu"]
+size = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0kplb"]
+albedo_texture = ExtResource("14_ka57k")
+metallic = 1.0
+metallic_texture = ExtResource("14_edygr")
+
+[sub_resource type="BoxMesh" id="BoxMesh_25vex"]
+material = SubResource("StandardMaterial3D_0kplb")
+size = Vector3(5, 5, 5)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_lsik4"]
+
+[node name="Node3D" type="Node3D" unique_id=1995195892]
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=646828343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(60, 1, 60)
+material = SubResource("StandardMaterial3D_atgqu")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=234899231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8495413, -0.94240284, 5.4910583)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=30347885]
+environment = SubResource("Environment_ikxty")
+
+[node name="Player" type="CharacterBody3D" parent="WorldEnvironment" unique_id=1119677981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+script = ExtResource("1_5ee8h")
+
+[node name="Camera3D" type="Camera3D" parent="WorldEnvironment/Player" unique_id=566058349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8495413, 1.0575972, 5.4910583)
+
+[node name="RayCast3D" type="RayCast3D" parent="WorldEnvironment/Player/Camera3D" unique_id=1996099507]
+exclude_parent = false
+target_position = Vector3(0, 0, -50)
+
+[node name="Gun" parent="WorldEnvironment/Player/Camera3D" unique_id=1572387656 instance=ExtResource("2_veai7")]
+transform = Transform3D(-0.015993696, 0.0031080006, -0.011599227, -3.377757e-09, 0.019318515, 0.0051763807, 0.012008403, 0.0041394746, -0.015448721, 0.45, -0.65, -1.045)
+
+[node name="MuzzleFlash" type="OmniLight3D" parent="WorldEnvironment/Player/Camera3D/Gun" unique_id=2089857285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+visible = false
+light_color = Color(1, 0.8666667, 0, 1)
+distance_fade_enabled = true
+distance_fade_begin = 0.5
+distance_fade_length = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Player" unique_id=929872919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8495413, -0.44240284, 5.4910583)
+shape = SubResource("BoxShape3D_imo3k")
+debug_color = Color(0.34057444, 0.5736324, 0.63864857, 0.41960785)
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="WorldEnvironment/Player" unique_id=1907379588]
+stream = ExtResource("2_ti2br")
+
+[node name="HurtSound" type="AudioStreamPlayer" parent="WorldEnvironment/Player" unique_id=805982466]
+stream = ExtResource("3_hmypo")
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="WorldEnvironment/Player" unique_id=2087317840]
+process_mode = 3
+stream = ExtResource("4_v12du")
+
+[node name="Wall2" type="CSGBox3D" parent="." unique_id=2050907627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 23.94416)
+use_collision = true
+size = Vector3(50, 5, 10)
+material = SubResource("StandardMaterial3D_x6vnb")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=196078632]
+process_mode = 3
+
+[node name="HUD" type="Control" parent="UI" unique_id=424355822]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Crosshair" type="Label" parent="UI/HUD" unique_id=1548359927]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -27.5
+offset_right = 20.0
+offset_bottom = 27.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "+"
+label_settings = SubResource("LabelSettings_atgqu")
+
+[node name="ScoreLabel" type="Label" parent="UI/HUD" unique_id=514137589]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 43.0
+text = "0"
+label_settings = SubResource("LabelSettings_muxy1")
+
+[node name="HealthLabel" type="Label" parent="UI/HUD" unique_id=1717879390]
+layout_mode = 0
+offset_left = 510.0
+offset_top = 20.0
+offset_right = 640.0
+offset_bottom = 62.0
+offset_transform_position = Vector2(20, 60)
+offset_transform_position_ratio = Vector2(0.5, 0.5)
+text = "Health: 3"
+label_settings = SubResource("LabelSettings_25vex")
+
+[node name="GameOverLabel" type="Label" parent="UI/HUD" unique_id=527762192]
+visible = false
+layout_mode = 0
+offset_left = 405.0
+offset_top = 240.0
+offset_right = 749.0
+offset_bottom = 323.0
+offset_transform_position = Vector2(480, 300)
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_q7xgb")
+
+[node name="RestartButton" type="Button" parent="UI/HUD" unique_id=1409396317]
+process_mode = 3
+visible = false
+custom_minimum_size = Vector2(350, 80)
+layout_mode = 0
+offset_left = 400.0
+offset_top = 320.0
+offset_right = 750.0
+offset_bottom = 400.0
+theme_override_font_sizes/font_size = 50
+text = "PLAY AGAIN"
+script = ExtResource("2_s0xq3")
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="UI/HUD/RestartButton" unique_id=2116397277]
+process_mode = 3
+stream = ExtResource("6_w5smw")
+
+[node name="LiveHighScoreLabel" type="Label" parent="UI/HUD" unique_id=201349270]
+layout_mode = 0
+offset_left = 850.0
+offset_top = 20.0
+offset_right = 951.0
+offset_bottom = 43.0
+text = "High Score: 0"
+label_settings = SubResource("LabelSettings_lsik4")
+
+[node name="MainMenuButton" type="Button" parent="UI/HUD" unique_id=706219536]
+process_mode = 3
+visible = false
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 0
+offset_left = 425.0
+offset_top = 500.0
+offset_right = 725.0
+offset_bottom = 570.0
+theme_override_font_sizes/font_size = 30
+text = "MAIN MENU"
+script = ExtResource("3_iv1lh")
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="UI/HUD/MainMenuButton" unique_id=2126365414]
+process_mode = 3
+stream = ExtResource("6_w5smw")
+
+[node name="DamageFlash" type="ColorRect" parent="UI" unique_id=2048940188]
+process_mode = 3
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="Spawner" type="Node3D" parent="." unique_id=1225244940]
+script = ExtResource("3_imo3k")
+enemy_scene = ExtResource("2_6si1c")
+
+[node name="SpawnTimer" type="Timer" parent="Spawner" unique_id=141551101]
+wait_time = 3.0
+autostart = true
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1909301618]
+stream = ExtResource("8_hmypo")
+autoplay = true
+
+[node name="Ceiling" type="CSGBox3D" parent="." unique_id=887163635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+use_collision = true
+size = Vector3(50, 1, 50)
+material = SubResource("StandardMaterial3D_lsik4")
+
+[node name="Wall1" type="StaticBody3D" parent="." unique_id=1604450066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall1" unique_id=173185002]
+shape = SubResource("BoxShape3D_lsik4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall1" unique_id=433571746]
+mesh = SubResource("BoxMesh_q7xgb")
+
+[node name="Wall3" type="StaticBody3D" parent="." unique_id=1505367827]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25, 5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall3" unique_id=1298833829]
+shape = SubResource("BoxShape3D_lsik4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall3" unique_id=1941544488]
+mesh = SubResource("BoxMesh_q7xgb")
+
+[node name="Wall4" type="StaticBody3D" parent="." unique_id=765533932]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall4" unique_id=1042107173]
+shape = SubResource("BoxShape3D_lsik4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall4" unique_id=823365163]
+mesh = SubResource("BoxMesh_q7xgb")
+
+[node name="Crate1" type="StaticBody3D" parent="." unique_id=1315606094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2, 5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crate1" unique_id=591668575]
+shape = SubResource("BoxShape3D_atgqu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Crate1" unique_id=1005259199]
+mesh = SubResource("BoxMesh_25vex")
+
+[node name="Crate2" type="StaticBody3D" parent="." unique_id=230094354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2, 8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crate2" unique_id=1815107753]
+shape = SubResource("BoxShape3D_atgqu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Crate2" unique_id=1427228270]
+mesh = SubResource("BoxMesh_25vex")
+
+[node name="Crate3" type="StaticBody3D" parent="." unique_id=340474616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2, -12)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crate3" unique_id=802145610]
+shape = SubResource("BoxShape3D_atgqu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Crate3" unique_id=1857853250]
+mesh = SubResource("BoxMesh_25vex")
+
+[node name="Crate4" type="StaticBody3D" parent="." unique_id=114813684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, -15)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crate4" unique_id=1973759306]
+shape = SubResource("BoxShape3D_atgqu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Crate4" unique_id=1419886851]
+mesh = SubResource("BoxMesh_25vex")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=276569400]
+navigation_mesh = SubResource("NavigationMesh_lsik4")
